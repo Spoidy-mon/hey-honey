@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Safiya 🖤</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;color:#fff;background:#0b0310;overflow-x:hidden;text-align:center}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 20% 30%,#ff2e7e88,transparent 35%),radial-gradient(circle at 80% 60%,#7b2cff88,transparent 35%),radial-gradient(circle at 40% 90%,#ff8a5c55,transparent 30%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,-6%) rotate(12deg)}}
+section{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 20px}
+h1,h2{font-family:'Playfair Display',serif;margin-bottom:16px}
+h1{font-size:3rem}h2{font-size:2rem}
+.glass{width:100%;max-width:420px;padding:26px;border-radius:28px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 20px 60px #0008}
+.rv{opacity:0;transform:translateY(60px) scale(.94);transition:1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+button,.btn{display:inline-block;margin:8px 4px;padding:13px 24px;border:0;border-radius:50px;background:linear-gradient(120deg,#ff2e7e,#9b4dff);color:#fff;font:500 15px Poppins;cursor:pointer;text-decoration:none;box-shadow:0 8px 25px #ff2e7e66}
+button:active,.btn:active{transform:scale(.94)}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#ff2e7e,#ffb36b);z-index:9}
+#lock{position:fixed;inset:0;z-index:20;background:#0b0310;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:.8s}
+#lock span{font-size:90px;cursor:pointer;animation:beat 1s infinite;user-select:none}
+@keyframes beat{50%{transform:scale(1.2)}}
+.photo{width:100%;border-radius:20px;filter:blur(22px) grayscale(1);transition:1s;cursor:pointer}
+.photo.on{filter:none}
+.flip{height:120px;margin:10px 0;perspective:900px;cursor:pointer}
+.flip div{position:relative;height:100%;transform-style:preserve-3d;transition:.7s}
+.flip.on div{transform:rotateY(180deg)}
+.flip p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:20px;background:#ffffff18;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip p+p{transform:rotateY(180deg);background:#ff2e7e55}
+.meter{height:18px;background:#fff2;border-radius:20px;overflow:hidden;margin:12px 0}
+.meter i{display:block;height:100%;width:0;background:#ff2e7e;transition:.4s}
+.scratch{position:relative;height:150px;display:flex;align-items:center;justify-content:center;padding:15px}
+canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:20px;touch-action:none}
+#wheel{width:230px;height:230px;border-radius:50%;margin:10px auto;transition:4s cubic-bezier(.15,.85,.2,1);background:conic-gradient(#ff2e7e 0 60deg,#9b4dff 0 120deg,#ff8a5c 0 180deg,#d6246e 0 240deg,#6a1fd1 0 300deg,#ff5fa2 0)}
+.gifts b{font-size:58px;margin:8px;display:inline-block;cursor:pointer;animation:beat 1.6s infinite}
+.fly{position:fixed;pointer-events:none;z-index:30;animation:up 1.4s forwards}
+@keyframes up{to{transform:translateY(-160px) scale(1.8);opacity:0}}
+input{padding:12px;border-radius:14px;border:0;margin:8px;font:15px Poppins}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="lock"><span onclick="unlock()">💗</span><p>Only Safiya can open this.<br>Tap the heart.</p></div>
+
+<section><h1>Hey Safiya,<br><i>trouble.</i></h1><p id="type"></p><p style="margin-top:40px">scroll, if you dare ↓</p></section>
+
+<section><div class="glass rv"><h2>Us, officially</h2><h1 id="days"></h1><p>days of you stealing my attention</p></div></section>
+
+<section><div class="glass rv"><h2>Tap to unblur</h2><img class="photo" src="us.jpg" alt="us" onclick="this.classList.toggle('on')"><p>my favourite problem</p></div></section>
+
+<section><div class="glass rv"><h2>Confessions</h2>
+<div class="flip"><div><p>Your eyes 👀</p><p>I forget what I was saying.</p></div></div>
+<div class="flip"><div><p>Your voice 🎧</p><p>I replay it in my head.</p></div></div>
+<div class="flip"><div><p>Your lips 💋</p><p>No comment. Come closer.</p></div></div>
+</div></section>
+
+<section><div class="glass rv"><h2>Do you miss me?</h2>
+<button onclick="say('ans','Knew it. I miss you more 🖤')">Yes</button>
+<button id="no">No</button><p id="ans"></p></div></section>
+
+<section><div class="glass rv"><h2>Kiss meter 💋</h2><div class="meter"><i id="fill"></i></div><button onclick="kiss(event)">Send a kiss</button><p id="km">Fill it up...</p></div></section>
+
+<section><div class="glass rv"><h2>Call me, mommy 📞</h2><p>Your voice beats every text.</p><a class="btn" id="call">Call now</a></div></section>
+
+<section><div class="glass rv"><h2>Voice note tax 🎙️</h2><p>You owe me one. Even a 5 second "hi" counts.</p><a class="btn" id="vm">Pay the tax</a></div></section>
+
+<section><div class="glass rv"><h2>Selfie drought 📸</h2><p>One cute face, only if you feel like it.</p><a class="btn" id="pic">Save me</a></div></section>
+
+<section><div class="glass rv"><h2>Scratch it</h2><div class="scratch"><p>You get one long hug and unlimited forehead kisses 🤍</p><canvas id="sc"></canvas></div></div></section>
+
+<section><div class="glass rv"><h2>Spin for a dare</h2>▼<div id="wheel"></div><button onclick="spin()">Spin</button><p id="dare"></p></div></section>
+
+<section><div class="glass rv gifts"><h2>Pick your gifts 🎁</h2>
+<b data-g="A date, fully planned by me 🌙">🎁</b><b data-g="Your favourite snack, delivered by your favourite person 🍫">🎁</b><b data-g="A playlist of songs that sound like you 🎶">🎁</b><p id="gift"></p></div></section>
+
+<section><div class="glass rv"><h2>Love coupons</h2>
+<button class="cp">One slow dance</button><button class="cp">Win any argument</button><button class="cp">Midnight call</button><button class="cp">Steal my hoodie</button><p id="cpm">Tap to redeem</p></div></section>
+
+<section><div class="glass rv"><h2>Our next date?</h2><input type="date" id="date"><br><button onclick="book()">Lock it in</button></div></section>
+
+<section><div class="glass rv"><h2>One last thing 💌</h2><button onclick="say('letter','Safiya, it has only been three weeks, and you are already the best part of my day. No rush, no pressure. I just really like you. 🖤');hearts(innerWidth/2,innerHeight/2,25)">Open my letter</button><p id="letter"></p></div></section>
+
+<script>
+const PHONE="919999999999"; // her number: 91 + 10 digits
+const START="2026-12-07";   // the day you got together
+const $=id=>document.getElementById(id);
+const say=(id,t)=>$(id).textContent=t;
+const wa=t=>`https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+$('call').href='tel:+'+PHONE;
+$('vm').href=wa("Fine, here's your voice note 🎙️");
+$('pic').href=wa("You win, selfie incoming 📸");
+say('days',Math.max(1,Math.floor((Date.now()-new Date(START))/864e5)));
+
+function hearts(x,y,n=6){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='fly';h.textContent=['💗','💋','✨'][i%3];h.style.left=x+Math.random()*120-60+'px';h.style.top=y+Math.random()*60-30+'px';document.body.append(h);setTimeout(()=>h.remove(),1400)}}
+addEventListener('click',e=>hearts(e.clientX,e.clientY,2));
+
+function unlock(){$('lock').style.opacity=0;$('lock').style.pointerEvents='none';const t="I made this because one text was never going to be enough.";let i=0;const k=setInterval(()=>{say('type',t.slice(0,++i));if(i>=t.length)clearInterval(k)},50)}
+
+const io=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+addEventListener('scroll',()=>$('bar').style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%');
+
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+
+$('no').onpointerdown=$('no').onmouseover=e=>{e.preventDefault();e.target.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*120-60}px)`};
+
+let k=0;function kiss(e){k=Math.min(100,k+10);$('fill').style.width=k+'%';hearts(e.clientX,e.clientY,8);if(k==100)say('km','Overloaded. You owe me a real one 😏')}
+
+const c=$('sc'),x=c.getContext('2d');
+new IntersectionObserver((a,o)=>{if(!a[0].isIntersecting)return;c.width=c.offsetWidth;c.height=c.offsetHeight;x.fillStyle='#b9a7c9';x.fillRect(0,0,c.width,c.height);x.globalCompositeOperation='destination-out';o.disconnect()}).observe(c);
+c.onpointermove=c.onpointerdown=e=>{const r=c.getBoundingClientRect();x.beginPath();x.arc(e.clientX-r.left,e.clientY-r.top,22,0,7);x.fill()};
+
+const D=["Send me a voice note saying my name 🎙️","Tell me what you like most about me 🙈","Send your cutest selfie, if you want 📸","Call me for 5 minutes 📞","Describe our perfect date 🌙","Send me a song that feels like us 🎶"];
+let r=0;function spin(){r+=1440+Math.random()*360;$('wheel').style.transform=`rotate(${r}deg)`;say('dare','...');setTimeout(()=>say('dare',D[Math.floor(((360-r%360)%360)/60)]),4000)}
+
+document.querySelectorAll('[data-g]').forEach(g=>g.onclick=()=>{say('gift',g.dataset.g);g.textContent='💝'});
+document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{b.style.opacity=.4;say('cpm','Redeemed: '+b.textContent+' ✅ Screenshot this!')});
+function book(){const d=$('date').value;if(d)location.href=wa("It's a date: "+d+" 🖤")}
+</script>
+</body>
+</html>
